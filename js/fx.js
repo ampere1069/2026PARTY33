@@ -37,7 +37,7 @@ const FX=(()=>{
  function sweep(h,d=2.3){const[a,b]=h.querySelectorAll('.glint i');return gsap.timeline().set([a,b],{opacity:1}).fromTo(a,{x:-600},{x:2050,duration:d,ease:'sine.inOut'},0).fromTo(b,{x:-330},{x:2350,duration:d,ease:'sine.inOut'},.12).set([a,b],{opacity:0})}
  function twinkle(o){return gsap.timeline({delay:R(.4,6),onComplete:()=>ctx&&ctx.add(()=>twinkle(o))}).set(o,{q:R(-.25,.1),k:o.b*R(.65,1.15)}).to(o,{s:1,duration:.38,ease:'power2.out'}).to(o,{q:'+=.4',duration:1.15,ease:'none'},0).to(o,{s:0,duration:.75,ease:'power2.in'},.42)}
  function stop(){if(!on)return;on=false;gsap.ticker.remove(tick);ctx&&ctx.revert();ctx=null}
- function play(sec){stop();const h=sec.querySelector('.hero');if(!h)return;g=G[sec.dataset.h];on=true;slow=0;
+ function play(sec){stop();const h=sec.querySelector('.hero');if(!h||!G[sec.dataset.h])return;g=G[sec.dataset.h];on=true;slow=0;
   const z=h.querySelector('.zoom'),bl=h.querySelector('.bloom');z.appendChild(cv);pw=[...h.querySelectorAll('.pw canvas')].map(k=>k.getContext('2d'));const zs=[z,...h.querySelectorAll('.goat>div')];
   sp=[];dust=Array.from({length:230},()=>mk({}));bk=Array.from({length:15},()=>({x:R(0,W),y:R(0,H),r:R(16,58),vx:R(4,16),vy:-R(8,24),a:R(.14,.36),p:R(0,T),f:R(.4,1.1)}));st=g.stars.map(([x,y,b=1])=>({x,y,b,k:b,s:0,q:0}));Object.assign(cm,{t:0,a:0});vl.a=0;
   const[ex,ey]=g.path[g.path.length-1];bl.style.background=`radial-gradient(circle 640px at ${ex}px ${ey}px,rgba(255,226,140,.6),rgba(255,170,50,.2) 45%,transparent 72%)`;
