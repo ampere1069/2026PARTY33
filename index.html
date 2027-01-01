@@ -241,7 +241,7 @@ function run(m){const p=m.play();p&&p.catch(e=>{if(e.name==='NotAllowedError'){s
 function media(){
   const v=S[cur].querySelector('video:not(.done)');
   document.querySelectorAll('video').forEach(o=>{if(o!==v&&o.src){o.pause();try{o.currentTime=0}catch(e){}}});
-  const c=CUES.find(c=>cur+1>=c.a&&cur+1<=c.b)||null;
+  const c=v?null:CUES.find(c=>cur+1>=c.a&&cur+1<=c.b)||null; // 影片播放中不放背景音樂
   if(c!==cue){stop(player);player=null;cue=c;paused=false;
     if(c&&started){player=new Audio('media/'+c.src+'.m4a?v=7');player.loop=c.loop;player.muted=muted;player.volume=0;player.onerror=()=>{if(player&&player.getAttribute('src'))say('找不到音樂檔：media/'+c.src+'.m4a')};run(player);fade(player,c.vol*master,500)}}
   if(v&&started){paused=false;v.muted=muted;v.volume=v.dataset.vol*master;v.currentTime=0;run(v)}
